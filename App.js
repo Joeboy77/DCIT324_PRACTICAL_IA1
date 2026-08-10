@@ -1,20 +1,27 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View, Text, Button, Alert } from "react-native";
+import { NavigationContainer } from "@react-navigation/native";
+import StackNavigator from "./navigation/StackNavigator.js";
+import TabNavigator from "./navigation/TabNavigator.js";
 
-export default function App() {
-  return (
-    <View style={styles.container}>
-      <Text>DCIT324 PRACTICAL IA</Text>
-      <StatusBar style="auto" />
-    </View>
-  );
+export default function App(){
+  return(
+  <NavigationContainer>
+    <StackNavigator/>
+  </NavigationContainer>
+  
+  )
 }
 
+
 const styles = StyleSheet.create({
-  container: {
+  container : {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: '#008000',
     alignItems: 'center',
     justifyContent: 'center',
+  },
+
+  text: {
+    color: '#FFFFFF'
   },
 });
