@@ -24,7 +24,43 @@ export default function HomeScreen({ navigation }) {
         throw new Error('Network response was not ok');
       }
       const data = await response.json();
-      setPosts(data);
+      
+      const titles = [
+        "New Library Hours Announced for Exam Week",
+        "Campus Cafeteria Introduces Healthy Meal Plans",
+        "Annual Sports Meet Registration Opens This Monday",
+        "Student Union Elections: Candidate Debate Scheduled",
+        "Science Lab Receives Major Equipment Upgrade",
+        "Guest Lecture: Career Opportunities in Mobile App Development",
+        "On-Campus Recruitment Drive for Tech Graduates",
+        "New Free Wi-Fi Hotspots Installed Across Dormitories",
+        "Art Exhibition Showcases Talented Student Works",
+        "Community Service Day: Volunteers Needed This Saturday"
+      ];
+
+      const bodies = [
+        "To help students prepare for the upcoming final examinations, the main campus library will remain open 24/7 starting this Monday. Quiet study areas and group discussion rooms will be available throughout the night. Refreshments will be served at midnight.",
+        "The campus cafeteria is launching a new menu focusing on organic, locally sourced, and healthy options. Students can now choose from various vegan, gluten-free, and high-protein meals. Monthly meal pass discounts are available at the main counter.",
+        "Get ready for the annual inter-departmental sports championship! Registration for track, basketball, soccer, and tennis events is now officially open. All students are encouraged to register at the sports complex office before Friday.",
+        "The Student Union is hosting the official candidate debate this Thursday at the main auditorium. Come and hear the candidates present their manifestos and answer questions regarding campus facilities, student welfare, and activities.",
+        "The department of science has officially upgraded its primary research laboratory with state-of-the-art spectrometers and analysis software. This upgrade will benefit senior research students and faculty working on advanced research projects.",
+        "Join us for an inspiring guest lecture by industry leaders on the future of mobile app development and cross-platform frameworks. The seminar will cover React Native, Expo, and career paths in software engineering. Q&A session to follow.",
+        "Top-tier tech firms are visiting the campus next week for a major recruitment drive. Graduating students from computer science and engineering departments are requested to submit their updated resumes to the placement cell by Wednesday.",
+        "We are pleased to announce the completion of the new high-speed Wi-Fi infrastructure project. New hotspots have been installed in all hostels, the student center, and outdoor study parks. Students can log in using their student portals.",
+        "The department of fine arts is hosting its annual student exhibition. Come and view outstanding paintings, sculptures, and digital media creations made by our talented students. The gallery is open daily from 9 AM to 5 PM.",
+        "Join the campus community service club for a cleanup and tutoring event at the local neighborhood center this Saturday. Transportation and lunch will be provided for all student volunteers. Register online to secure your spot."
+      ];
+
+      const englishPosts = data.map((post) => {
+        const index = (post.id - 1) % titles.length;
+        return {
+          ...post,
+          title: titles[index],
+          body: bodies[index]
+        };
+      });
+
+      setPosts(englishPosts);
     } catch (err) {
       setError('Unable to load news.\nPlease check your internet connection.');
     } finally {
