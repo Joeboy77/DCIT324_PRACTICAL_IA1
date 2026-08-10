@@ -63,23 +63,24 @@ export default function Home() {
   }
   return (
     <>
-    <View style={styles.container}>
-    <Text>News List</Text>
-    </View>
-    <FlatList
-      data={data}
-      renderItem={({ item }) => (
-        <TouchableOpacity
-          style={styles.container}
-          // This is an anti pattern but whatever...
-          onPress={() => navigation.navigate("Details", { item })}
-        >
-          <Text style={styles.header}>{item.title}</Text>
-          <Text>{item.body}</Text>
-        </TouchableOpacity>
-      )}
-    />
-</>
+      <View style={styles.container}>
+        <Text style={styles.header}>News List</Text>
+      
+      <FlatList
+        data={data}
+        renderItem={({ item }) => (
+          <TouchableOpacity
+            style={styles.container}
+            // This is an anti pattern but whatever...
+            onPress={() => navigation.navigate("Details", { item })}
+          >
+            <Text style={styles.header}>{item.title}</Text>
+            <Text>{item.body}</Text>
+          </TouchableOpacity>
+        )}
+      />
+      </View>
+    </>
   );
 }
 
@@ -89,6 +90,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#fff",
     alignItems: "center",
     justifyContent: "center",
+    padding: 10,
   },
   header: {
     fontSize: 24,
