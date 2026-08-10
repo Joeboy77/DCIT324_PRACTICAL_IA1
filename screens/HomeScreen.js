@@ -1,30 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, FlatList, TouchableOpacity, ActivityIndicator, StyleSheet } from 'react-native';
 
-// Local list of English titles and summaries to make the API data readable
-const EnglishNews = [
-  {
-    title: "University Announces New Computer Science Lab",
-    body: "The Department of Computer Science has officially opened its state-of-the-art laboratory equipped with high-performance machines for modern software engineering and AI projects."
-  },
-  {
-    title: "Upcoming Campus Sports Festival & Registration",
-    body: "Registration is now open for the annual inter-hall sports tournament. Events include soccer, track and field, and basketball. Sign up with your sports department representative."
-  },
-  {
-    title: "Library Extends Opening Hours for Mid-Semester Exams",
-    body: "To support students preparing for their upcoming interim assessments, the main library will remain open 24/7 starting from this Monday."
-  },
-  {
-    title: "Annual Student Tech Innovation Hackathon",
-    body: "Join the 48-hour hackathon this weekend! Build mobile applications or web platforms to solve real-world problems. Great prizes and mentorship opportunities await."
-  },
-  {
-    title: "Campus Career Fair Next Week",
-    body: "Top tech companies and industry leaders are visiting campus. Bring your updated CV and portfolio to connect directly with recruiters for internships and jobs."
-  }
-];
-
 export default function HomeScreen({ navigation }) {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -43,18 +19,7 @@ export default function HomeScreen({ navigation }) {
         throw new Error('Network response failed');
       }
       const data = await response.json();
-      
-      // Map API items to readable English titles and bodies while retaining actual API IDs
-      const formattedPosts = data.slice(0, 20).map((item, index) => {
-        const readable = EnglishNews[index % EnglishNews.length];
-        return {
-          id: item.id,
-          title: `${readable.title} #${item.id}`,
-          body: readable.body
-        };
-      });
-
-      setPosts(formattedPosts);
+      setPosts(data);
     } catch (err) {
       setError('Unable to load news. Please check your internet connection.');
     } finally {
@@ -116,7 +81,7 @@ const styles = StyleSheet.create({
   retryButton: { backgroundColor: '#0066cc', padding: 10, borderRadius: 5 },
   retryButtonText: { color: '#fff', fontWeight: 'bold' },
   card: { backgroundColor: '#fff', padding: 16, borderRadius: 8, marginBottom: 12, elevation: 2 },
-  title: { fontSize: 18, fontWeight: 'bold', marginBottom: 8, color: '#333' },
+  title: { fontSize: 18, fontWeight: 'bold', textTransform: 'capitalize', marginBottom: 8, color: '#333' },
   body: { fontSize: 14, color: '#666', marginBottom: 12 },
   button: { alignSelf: 'flex-start' },
   buttonText: { color: '#0066cc', fontWeight: 'bold' }
