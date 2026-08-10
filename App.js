@@ -1,20 +1,52 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { createStackNavigator } from '@react-navigation/stack';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
-export default function App() {
+// Import screens
+import HomeScreen from './screens/HomeScreen';
+import NewsDetailsScreen from './screens/DetailsScreen';
+import AboutScreen from './screens/AboutScreen';
+
+const Tab = createBottomTabNavigator();
+const Stack = createStackNavigator();
+
+// Stack Navigator for Home tab (with UNIQUE names)
+function HomeStack() {
   return (
-    <View style={styles.container}>
-      <Text>DCIT324 PRACTICAL IA</Text>
-      <StatusBar style="auto" />
-    </View>
+    <Stack.Navigator>
+      <Stack.Screen 
+        name="HomeFeed"        // ← CHANGED: Unique name
+        component={HomeScreen} 
+        options={{ title: 'Campus News' }}
+      />
+      <Stack.Screen 
+        name="NewsDetails" 
+        component={NewsDetailsScreen} 
+        options={{ title: 'News Details' }}
+      />
+    </Stack.Navigator>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+export default function App() {
+  return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <NavigationContainer>
+        <Tab.Navigator>
+          <Tab.Screen 
+            name="Home" 
+            component={HomeStack} 
+            options={{ title: 'Home' }}
+          />
+          <Tab.Screen 
+            name="About" 
+            component={AboutScreen} 
+            options={{ title: 'About' }}
+          />
+        </Tab.Navigator>
+      </NavigationContainer>
+    </GestureHandlerRootView>
+  );
+}
