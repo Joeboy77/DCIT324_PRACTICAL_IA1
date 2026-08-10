@@ -17,7 +17,7 @@ const Tab = createBottomTabNavigator({
         title: "Home",
       },
     }),
-    Saved: createBottomTabScreen({
+    About: createBottomTabScreen({
       screen: AboutScreen,
       options: {
         title: "About",

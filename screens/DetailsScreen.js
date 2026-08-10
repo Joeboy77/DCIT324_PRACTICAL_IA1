@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from "react-native";
 import { useRoute } from "@react-navigation/native";
 
-export default function AboutScreen() {
+export default function DetailsScreen() {
   const route = useRoute();
   const { item } = route.params || {};
   return (
