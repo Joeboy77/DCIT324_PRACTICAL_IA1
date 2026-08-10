@@ -6,13 +6,13 @@ import {
   StyleSheet,
 } from 'react-native';
 
-export default function NewsDetailsScreen({ navigation, route }) {
-  // Get the data passed from HomeScreen
+export default function DetailsScreen({ navigation, route }) {
+  
   const { postId, title, body } = route.params;
 
   return (
     <View style={styles.container}>
-      <Text style={styles.header}>📄 News Details</Text>
+      <Text style={styles.header}> News Details</Text>
       
       <View style={styles.detailsCard}>
         <Text style={styles.postId}>Post ID: {postId}</Text>

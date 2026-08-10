@@ -6,7 +6,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 // Import screens
 import HomeScreen from './screens/HomeScreen';
-import NewsDetailsScreen from './screens/NewsDetailsScreen';
+import NewsDetailsScreen from './screens/DetailsScreen';
 import AboutScreen from './screens/AboutScreen';
 
 const Tab = createBottomTabNavigator();
