@@ -25,7 +25,7 @@ export default function HomeScreen({ navigation }) {
         setPosts(data);
         setLoading(false);
       })
-      .catch((error) => {
+      .catch(() => {
         setError('Unable to load news. Please check your internet connection.');
         setLoading(false);
       });
@@ -105,6 +105,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: 'bold',
     marginBottom: 8,
+    textTransform: 'capitalize',
   },
 
   body: {
@@ -122,7 +123,6 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 20,
   },
 
   loadingText: {

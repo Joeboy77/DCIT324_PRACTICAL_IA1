@@ -9,17 +9,15 @@ export default function AboutScreen() {
       <View style={styles.card}>
         <Text style={styles.appName}>Campus News</Text>
 
-        <Text style={styles.info}>DCIT 324</Text>
-
         <Text style={styles.info}>
-          Mobile Application Development
+          DCIT 324 - Mobile Application Development
         </Text>
 
         <Text style={styles.label}>Developed by:</Text>
-        <Text style={styles.name}>Priscilla</Text>
+        <Text style={styles.value}>Priscilla Akuoko</Text>
 
         <Text style={styles.label}>Student ID:</Text>
-        <Text style={styles.name}>22056561</Text>
+        <Text style={styles.value}>22056561</Text>
       </View>
     </View>
   );
@@ -41,7 +39,7 @@ const styles = StyleSheet.create({
   },
 
   card: {
-    backgroundColor: 'white',
+    backgroundColor: '#fff',
     padding: 25,
     borderRadius: 12,
     borderWidth: 1,
@@ -58,7 +56,6 @@ const styles = StyleSheet.create({
   info: {
     fontSize: 16,
     textAlign: 'center',
-    marginBottom: 8,
   },
 
   label: {
@@ -68,7 +65,7 @@ const styles = StyleSheet.create({
     marginBottom: 5,
   },
 
-  name: {
+  value: {
     fontSize: 17,
   },
 });

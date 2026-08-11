@@ -9,13 +9,13 @@ export default function NewsDetailsScreen({ route }) {
       <Text style={styles.header}>NEWS DETAILS</Text>
 
       <View style={styles.card}>
-        <Text style={styles.label}>Title:</Text>
+        <Text style={styles.label}>Title</Text>
         <Text style={styles.title}>{post.title}</Text>
 
-        <Text style={styles.label}>Post ID:</Text>
+        <Text style={styles.label}>Post ID</Text>
         <Text style={styles.id}>{post.id}</Text>
 
-        <Text style={styles.label}>News:</Text>
+        <Text style={styles.label}>News</Text>
         <Text style={styles.body}>{post.body}</Text>
       </View>
     </ScrollView>
@@ -37,7 +37,7 @@ const styles = StyleSheet.create({
   },
 
   card: {
-    backgroundColor: 'white',
+    backgroundColor: '#fff',
     padding: 20,
     borderRadius: 10,
     borderWidth: 1,
