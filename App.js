@@ -1,11 +1,11 @@
-import React from 'react';
-import { StyleSheet, View, Text } from 'react-native';
-import { NavigationContainer } from '@react-navigation/native';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { StatusBar } from 'expo-status-bar';
-import StackNavigation from './navigation/StackNavigation';
-import AboutScreen from './screens/AboutScreen';
+import React from "react";
+import { StyleSheet, View, Text } from "react-native";
+import { NavigationContainer } from "@react-navigation/native";
+import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import { SafeAreaProvider } from "react-native-safe-area-context";
+import { StatusBar } from "expo-status-bar";
+import StackNavigation from "./navigation/StackNavigation";
+import AboutScreen from "./screens/AboutScreen";
 
 const Tab = createBottomTabNavigator();
 
@@ -17,18 +17,18 @@ export default function App() {
           <Tab.Navigator
             screenOptions={{
               headerShown: false,
-              tabBarActiveTintColor: '#1e3a8a',
-              tabBarInactiveTintColor: '#94a3b8',
+              tabBarActiveTintColor: "#1e8a30",
+              tabBarInactiveTintColor: "#95b894",
               tabBarStyle: {
-                backgroundColor: '#ffffff',
-                borderTopColor: '#e2e8f0',
+                backgroundColor: "#ffffff",
+                borderTopColor: "#e2e8f0",
                 height: 60,
                 paddingBottom: 8,
                 paddingTop: 8,
               },
               tabBarLabelStyle: {
                 fontSize: 12,
-                fontWeight: '600',
+                fontWeight: "600",
               },
             }}
           >
@@ -36,21 +36,15 @@ export default function App() {
               name="HomeTab"
               component={StackNavigation}
               options={{
-                tabBarLabel: 'Home',
-                tabBarIcon: ({ focused }) => (
-                  <Text style={{ fontSize: 20 }}>📰</Text>
-                ),
+                tabBarLabel: "Home",
               }}
             />
             <Tab.Screen
               name="AboutTab"
               component={AboutScreen}
               options={{
-                tabBarLabel: 'About',
+                tabBarLabel: "About",
                 headerShown: false,
-                tabBarIcon: ({ focused }) => (
-                  <Text style={{ fontSize: 20 }}>ℹ️</Text>
-                ),
               }}
             />
           </Tab.Navigator>
@@ -64,6 +58,6 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffffff',
+    backgroundColor: "#ffffff",
   },
 });

@@ -79,9 +79,7 @@ export default function HomeScreen({ navigation }) {
 
   const renderHeader = () => (
     <View style={styles.headerContainer}>
-      <View style={styles.dividerLine} />
       <Text style={styles.headerTitle}>CAMPUS NEWS</Text>
-      <View style={styles.dividerLine} />
     </View>
   );
 
@@ -95,7 +93,7 @@ export default function HomeScreen({ navigation }) {
       {/* Loading State */}
       {loading ? (
         <View style={styles.centerContainer}>
-          <ActivityIndicator size="large" color="#1e3a8a" />
+          <ActivityIndicator size="large" color="#1e8a29" />
           <Text style={styles.loadingText}>Loading campus news...</Text>
         </View>
       ) : error ? (
@@ -124,8 +122,8 @@ export default function HomeScreen({ navigation }) {
             <RefreshControl
               refreshing={refreshing}
               onRefresh={() => fetchPosts(true)}
-              colors={["#1e3a8a"]}
-              tintColor="#1e3a8a"
+              colors={["#1e8a20"]}
+              tintColor="#1e8a1e"
             />
           }
           ListEmptyComponent={
@@ -152,17 +150,11 @@ const styles = StyleSheet.create({
     paddingBottom: 16,
     alignItems: "center",
   },
-  dividerLine: {
-    width: "100%",
-    height: 1,
-    backgroundColor: "#cbd5e1",
-    marginVertical: 6,
-    borderStyle: "dashed",
-  },
+
   headerTitle: {
     fontSize: 22,
     fontWeight: "800",
-    color: "#0f172a",
+    color: "#132a0f",
     letterSpacing: 2,
     textTransform: "uppercase",
     paddingVertical: 4,
@@ -187,14 +179,14 @@ const styles = StyleSheet.create({
   postTitle: {
     fontSize: 16,
     fontWeight: "700",
-    color: "#1e293b",
+    color: "#213b1e",
     textTransform: "capitalize",
     marginBottom: 8,
     lineHeight: 22,
   },
   postBody: {
     fontSize: 14,
-    color: "#475569",
+    color: "#4c6947",
     lineHeight: 20,
     marginBottom: 12,
   },
@@ -208,7 +200,7 @@ const styles = StyleSheet.create({
   readMoreText: {
     fontSize: 13,
     fontWeight: "600",
-    color: "#2563eb",
+    color: "#28eb25",
   },
   centerContainer: {
     flex: 1,
@@ -219,7 +211,7 @@ const styles = StyleSheet.create({
   loadingText: {
     marginTop: 12,
     fontSize: 15,
-    color: "#64748b",
+    color: "#648b64",
     fontWeight: "500",
   },
 
@@ -231,12 +223,12 @@ const styles = StyleSheet.create({
   },
   errorText: {
     fontSize: 14,
-    color: "#64748b",
+    color: "#4cca3b",
     textAlign: "center",
     marginBottom: 16,
   },
   retryButton: {
-    backgroundColor: "#1e3a8a",
+    backgroundColor: "#298a1e",
     paddingVertical: 10,
     paddingHorizontal: 22,
     borderRadius: 8,
@@ -248,6 +240,6 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     fontSize: 15,
-    color: "#64748b",
+    color: "#6a8b64",
   },
 });

@@ -22,11 +22,6 @@ export default function StackNavigation() {
         component={DetailsScreen}
         options={{
           title: "News Details",
-          headerTintColor: "#1e3a8a",
-          headerTitleStyle: {
-            fontWeight: "700",
-            color: "#0f172a",
-          },
         }}
       />
     </Stack.Navigator>

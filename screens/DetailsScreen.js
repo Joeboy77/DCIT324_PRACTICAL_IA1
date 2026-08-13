@@ -1,13 +1,13 @@
-import React from 'react';
+import React from "react";
 import {
   StyleSheet,
   Text,
   View,
   ScrollView,
   TouchableOpacity,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { StatusBar } from 'expo-status-bar';
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { StatusBar } from "expo-status-bar";
 
 export default function DetailsScreen({ route, navigation }) {
   const post =
@@ -16,13 +16,13 @@ export default function DetailsScreen({ route, navigation }) {
       ? route.params
       : {
           id: 1,
-          title: 'Sample Post Title',
-          body: 'Sample post content goes here...',
+          title: "Sample Post Title",
+          body: "Sample post content goes here...",
           userId: 1,
         });
 
   return (
-    <SafeAreaView style={styles.container} edges={['left', 'right', 'bottom']}>
+    <SafeAreaView style={styles.container} edges={["left", "right", "bottom"]}>
       <StatusBar style="dark" />
       <ScrollView
         contentContainerStyle={styles.scrollContent}
@@ -30,9 +30,7 @@ export default function DetailsScreen({ route, navigation }) {
       >
         {/* Header */}
         <View style={styles.headerContainer}>
-          <View style={styles.dividerLine} />
           <Text style={styles.headerTitle}>NEWS DETAILS</Text>
-          <View style={styles.dividerLine} />
         </View>
 
         {/* Content Card */}
@@ -74,7 +72,7 @@ export default function DetailsScreen({ route, navigation }) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f8fafc',
+    backgroundColor: "#f8fcf9",
   },
   scrollContent: {
     padding: 16,
@@ -84,100 +82,95 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingTop: 8,
     paddingBottom: 16,
-    alignItems: 'center',
+    alignItems: "center",
   },
-  dividerLine: {
-    width: '100%',
-    height: 1,
-    backgroundColor: '#cbd5e1',
-    marginVertical: 6,
-  },
+
   headerTitle: {
     fontSize: 20,
-    fontWeight: '800',
-    color: '#0f172a',
+    fontWeight: "800",
+    color: "#0f2a10",
     letterSpacing: 2,
-    textTransform: 'uppercase',
+    textTransform: "uppercase",
     paddingVertical: 2,
   },
   card: {
-    backgroundColor: '#ffffff',
+    backgroundColor: "#ffffff",
     borderRadius: 14,
     padding: 20,
     marginBottom: 20,
     borderWidth: 1,
-    borderColor: '#e2e8f0',
-    shadowColor: '#000',
+    borderColor: "#e2f0e6",
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.05,
     shadowRadius: 6,
     elevation: 2,
   },
   metaRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
     marginBottom: 16,
   },
   badge: {
-    backgroundColor: '#eff6ff',
+    backgroundColor: "#effff0",
     paddingHorizontal: 12,
     paddingVertical: 5,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#bfdbfe',
+    borderColor: "#bffec7",
   },
   badgeText: {
     fontSize: 13,
-    fontWeight: '700',
-    color: '#1d4ed8',
+    fontWeight: "700",
+    color: "#1dd820",
   },
   authorText: {
     fontSize: 13,
-    color: '#64748b',
-    fontWeight: '500',
+    color: "#648b68",
+    fontWeight: "500",
   },
   label: {
     fontSize: 12,
-    fontWeight: '700',
-    color: '#64748b',
-    textTransform: 'uppercase',
+    fontWeight: "700",
+    color: "#648b65",
+    textTransform: "uppercase",
     letterSpacing: 0.8,
     marginBottom: 4,
   },
   title: {
     fontSize: 19,
-    fontWeight: '800',
-    color: '#0f172a',
+    fontWeight: "800",
+    color: "#0f2a0f",
     lineHeight: 26,
-    textTransform: 'capitalize',
+    textTransform: "capitalize",
     marginBottom: 16,
   },
   divider: {
     height: 1,
-    backgroundColor: '#f1f5f9',
+    backgroundColor: "#f1f5f9",
     marginVertical: 14,
   },
   body: {
     fontSize: 15,
-    color: '#334155',
+    color: "#355533",
     lineHeight: 24,
   },
   backButton: {
-    backgroundColor: '#1e3a8a',
+    backgroundColor: "#2e8a1e",
     paddingVertical: 14,
     paddingHorizontal: 20,
     borderRadius: 10,
-    alignItems: 'center',
-    shadowColor: '#1e3a8a',
+    alignItems: "center",
+    shadowColor: "#378a1e",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.2,
     shadowRadius: 4,
     elevation: 2,
   },
   backButtonText: {
-    color: '#ffffff',
+    color: "#ffffff",
     fontSize: 15,
-    fontWeight: '700',
+    fontWeight: "700",
   },
 });
