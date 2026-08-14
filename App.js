@@ -17,7 +17,7 @@ function HomeStack() {
       <Stack.Screen
         name="HomeMain"
         component={HomeScreen}
-        options={{ title: 'Campus News' }}
+        options={{ title: "Alexander Yaw Amofah's Campus News" }}
       />
       <Stack.Screen
         name="Details"

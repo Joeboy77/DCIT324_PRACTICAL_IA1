@@ -8,22 +8,22 @@ export default function AboutScreen() {
       </View>
 
       <ScrollView contentContainerStyle={styles.content}>
-        <Text style={styles.appName}>Campus News</Text>
+        <Text style={styles.appName}>Alexander Yaw Amofah's Campus News</Text>
         <Text style={styles.subText}>DCIT 324</Text>
         <Text style={styles.subText}>Mobile Application Development</Text>
 
         <View style={styles.divider} />
 
         <Text style={styles.label}>Developed by:</Text>
-        <Text style={styles.value}>Daniel Domnion</Text>
+        <Text style={styles.value}>Alexander Yaw Amofah</Text>
 
         <Text style={styles.label}>Student ID:</Text>
-        <Text style={styles.value}>22146430</Text>
+        <Text style={styles.value}>22017281</Text>
 
         <View style={styles.divider} />
 
         <Text style={styles.description}>
-          Campus News is a simple mobile app that lets users browse news
+          Alexander Yaw Amofah's Campus News is a simple mobile app that lets users browse news
           posts, view full details of a selected post, and learn more about
           the app.
         </Text>

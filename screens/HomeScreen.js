@@ -57,7 +57,7 @@ export default function HomeScreen({ navigation }) {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.headerTitle}>CAMPUS NEWS</Text>
+        <Text style={styles.headerTitle}>ALEXANDER'S CAMPUS NEWS</Text>
       </View>
 
       {loading && (
